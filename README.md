@@ -1,10 +1,37 @@
 # GeneaTree
 
-Application Ubuntu de création et de visualisation d'arbres généalogiques à
-partir de fichiers GEDCOM, avec une prévisualisation interactive et des exports
-PDF / PNG pour l'impression grand format.
+[![Tests](https://github.com/azex86/GeneaTree/actions/workflows/tests.yml/badge.svg)](https://github.com/azex86/GeneaTree/actions/workflows/tests.yml)
+[![Licence : GPL v3](https://img.shields.io/badge/licence-GPL--3.0-blue.svg)](LICENSE)
 
-![icône](assets/geneatree.png)
+Application Linux (Ubuntu) de création et de visualisation d'arbres
+généalogiques à partir de fichiers GEDCOM (Geneanet, Généatique, Heredis,
+Gramps…), avec une prévisualisation interactive et des exports PDF / PNG pour
+l'impression grand format.
+
+![Interface de GeneaTree](docs/interface.jpg)
+
+| Thème « Vieux lin » | Thème « Classique » |
+|---|---|
+| ![Arbre, thème Vieux lin](docs/arbre-vieux-lin.jpg) | ![Arbre, thème Classique](docs/arbre-classique.png) |
+
+![Racine ayant deux unions : conjoints en fourche et cartouches de mariage](docs/detail-unions.jpg)
+
+*Toutes les personnes figurant sur ces images sont fictives
+(`samples/famille_exemple.ged`).*
+
+## Fonctionnalités
+
+- Racine : une personne ou une fratrie ; générations ascendantes,
+  descendantes et degré de **branches parallèles** (oncles, cousins, cousins
+  issus de germains…) réglables.
+- Unions multiples, conjoints secondaires des ascendants, implexes.
+- Disposition automatique sans chevauchement, connecteurs en fourche.
+- Thèmes Classique (fond blanc) et Vieux lin (toile de lin, papier ancien,
+  cadres rococo), sans effet sur la disposition.
+- Navigation fluide (zoom, déplacement, ajustement, recentrage), même avec
+  des milliers de fiches.
+- Export PDF vectoriel (page unique grand format, format papier ou mosaïque)
+  et PNG haute résolution (DPI au choix).
 
 ## Installation (Ubuntu)
 
@@ -14,9 +41,11 @@ Dépendances (paquets officiels Ubuntu) :
 sudo apt install python3-pyside6.qtwidgets python3-pyside6.qtgui python3-pyside6.qtcore python3-numpy
 ```
 
-Lancement direct depuis le dossier du projet :
+Récupération et lancement direct depuis le dossier du projet :
 
 ```bash
+git clone https://github.com/azex86/GeneaTree.git
+cd GeneaTree
 ./geneatree.sh                              # ou : ./geneatree.sh mon_arbre.ged
 ```
 
@@ -25,6 +54,14 @@ l'utilisateur courant :
 
 ```bash
 ./install.sh
+```
+
+Autre possibilité, dans un environnement virtuel Python (≥ 3.10) :
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install .
+geneatree
 ```
 
 Un fichier d'exemple couvrant tous les cas du cahier des charges est fourni :
@@ -107,10 +144,10 @@ photos…* ajoute un dossier de recherche. Les photos hébergées en ligne
   ses enfants.
 - Les conjoints de la lignée directe sont côte à côte, reliés par un trait
   horizontal portant le cartouche de mariage ; la fratrie descend en fourche
-  depuis ce cartouche (référence : image « ascendants »).
-- Les autres unions sont représentées en fourche : conjoint sous la personne,
-  cartouche de mariage sur la fiche du conjoint, enfants sous le conjoint,
-  une fourche par union (référence : image « unions multiples »).
+  depuis ce cartouche.
+- Les autres unions sont représentées en fourche, à la manière de Geneanet :
+  conjoint sous la personne, cartouche de mariage sur la fiche du conjoint,
+  enfants sous le conjoint, une fourche par union.
 - Enfants triés par date de naissance (à défaut de date : ordre alphabétique,
   après les enfants datés). Exception : un ascendant direct est placé au bord
   intérieur de sa fratrie (côté de son conjoint), pour que le couple reste
@@ -162,11 +199,21 @@ tests/             tests unitaires
 Tests (sans affichage) :
 
 ```bash
-cd tests && python3 -m unittest
+QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests
 ```
 
 Les tests vérifient notamment, sur l'exemple et sur des familles aléatoires,
 l'absence de fiches superposées, de connecteurs traversant une fiche et de
 cartouches qui se chevauchent, pour de nombreuses combinaisons de paramètres.
 
-Fichiers de test volumineux : `python3 tools/generer_grand_arbre.py grand.ged 1 400`.
+Outils :
+
+- `python3 tools/generer_exemple.py` régénère `samples/famille_exemple.ged` et
+  ses photos (nécessite Pillow) ;
+- `python3 tools/generer_grand_arbre.py grand.ged 1 400` crée un grand arbre
+  aléatoire pour les essais de performance.
+
+## Licence
+
+GeneaTree est un logiciel libre distribué sous licence
+[GNU GPL version 3](LICENSE) ou ultérieure (GPL-3.0-or-later).

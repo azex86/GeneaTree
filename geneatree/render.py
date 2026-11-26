@@ -11,7 +11,7 @@ import os
 from collections import defaultdict
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import (QBrush, QColor, QImage, QImageReader, QPainter, QPainterPath,
+from PySide6.QtGui import (QColor, QImage, QImageReader, QPainter, QPainterPath,
                            QPainterPathStroker,
                            QPen, QTransform)
 

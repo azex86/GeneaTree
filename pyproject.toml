@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geneatree"
+dynamic = ["version"]
+description = "Création, visualisation et impression d'arbres généalogiques à partir de fichiers GEDCOM"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "azex86" }]
+dependencies = ["PySide6>=6.5", "numpy>=1.23"]
+keywords = ["généalogie", "genealogy", "GEDCOM", "arbre généalogique", "family tree", "Geneanet"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: French",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Sociology :: Genealogy",
+]
+
+[project.optional-dependencies]
+dev = ["Pillow"]   # génération des photos d'exemple (tools/generer_exemple.py)
+
+[project.urls]
+Homepage = "https://github.com/azex86/GeneaTree"
+Issues = "https://github.com/azex86/GeneaTree/issues"
+
+[project.gui-scripts]
+geneatree = "geneatree.ui.main_window:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "geneatree.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["geneatree*"]

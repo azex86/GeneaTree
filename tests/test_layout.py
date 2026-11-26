@@ -82,12 +82,17 @@ class SampleLayoutTest(unittest.TestCase):
         self.assertLess(xs["I2"], xs["I1"])   # Emma (1982) avant Lucas (1985)
         self.assertLess(xs["I1"], xs["I3"])   # Lucas avant Hugo (vers 1988)
 
-    def test_theme_does_not_change_layout(self):
-        # la mise en page ne dépend pas du thème : la scène est calculée une fois
-        _, a = self.scene(3, 2, 2)
-        _, b = self.scene(3, 2, 2)
-        self.assertEqual([(c.pid, c.x, c.y, c.h) for c in a.cards],
-                         [(c.pid, c.x, c.y, c.h) for c in b.cards])
+    def test_layout_fits_every_theme(self):
+        # La disposition ne dépend pas du thème : chaque fiche doit pouvoir
+        # contenir son texte quel que soit le thème choisi ensuite.
+        from geneatree.cardtext import card_content
+        from geneatree.themes import THEMES
+        _, scene = self.scene(4, 2, 2)
+        for theme in THEMES.values():
+            for c in scene.cards:
+                needed = card_content(self.db.persons[c.pid], theme.fonts, TextOptions(),
+                                      c.duplicate).height
+                self.assertLessEqual(needed + c.inset, c.h + 1e-6, (theme.key, c.pid))
 
 
 class RandomLayoutTest(unittest.TestCase):

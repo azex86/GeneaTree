@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox,
                                QFormLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit,
                                QListWidget, QListWidgetItem, QMainWindow, QMessageBox,
                                QProgressDialog, QPushButton, QRadioButton, QScrollArea,
-                               QSizePolicy, QSpinBox, QSplitter, QToolBar, QVBoxLayout, QWidget)
+                               QSpinBox, QSplitter, QToolBar, QVBoxLayout, QWidget)
 
 from .. import __version__
 from ..cardtext import TextOptions
