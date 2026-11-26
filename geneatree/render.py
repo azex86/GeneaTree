@@ -13,7 +13,7 @@ from collections import defaultdict
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import (QBrush, QColor, QImage, QImageReader, QPainter, QPainterPath,
                            QPainterPathStroker,
-                           QPen, QRadialGradient, QTransform)
+                           QPen, QTransform)
 
 from .cardtext import (BOX_PAD_X, CARD_PAD_X, PHOTO_H, PHOTO_W, TEXT_SCALE, CardContent,
                        TextOptions, box_lines, card_content, text_area)
@@ -203,10 +203,12 @@ class TreeRenderer:
         if br is not None and draw_details:
             p.fillPath(path, br)
         if t.frame == "rococo" and draw_details:
-            grad = QRadialGradient(rect.center(), max(c.w, c.h) * 0.72)
-            grad.setColorAt(0.55, QColor(120, 90, 50, 0))
-            grad.setColorAt(1.0, QColor(120, 90, 50, 70))
-            p.fillPath(path, QBrush(grad))
+            # Bords légèrement brunis (papier ancien). Traits concentriques à
+            # alpha constant plutôt qu'un dégradé transparent, mal restitué en PDF.
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            for k, alpha in ((0.9, 34), (2.4, 20), (4.2, 11), (6.4, 5)):
+                p.setPen(QPen(QColor(120, 88, 46, alpha), 1.8))
+                p.drawRoundedRect(rect.adjusted(k, k, -k, -k), max(0.0, r - k), max(0.0, r - k))
         is_root = c.role == "root"
         bw = t.root_border_width if is_root else t.card_border_width
         pen = QPen(t.card_border, bw)
